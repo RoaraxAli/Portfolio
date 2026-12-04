@@ -194,13 +194,21 @@ export function Work({ projects }: { projects: Project[] }) {
             {
               id: "opensource",
               title: "Open Source Projects",
-              items: rest.filter((p) => p.status !== "Live"),
+              items: rest
+                .filter((p) =>
+                  p.section ? p.section === "opensource" : p.status !== "Live",
+                )
+                .slice(0, 4),
               suffix: "repos",
             },
             {
               id: "other-projects",
               title: "Other Projects",
-              items: rest.filter((p) => p.status === "Live"),
+              items: rest
+                .filter((p) =>
+                  p.section ? p.section === "other" : p.status === "Live",
+                )
+                .slice(0, 4),
               suffix: "live",
             },
           ].map((group) => (

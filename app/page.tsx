@@ -83,6 +83,14 @@ async function getProjects(): Promise<Project[]> {
       const topics = Array.isArray(r.topics) ? (r.topics as string[]) : []
       const language = (r.language as string | null) ?? null
 
+      const rawDesc = ((r.description as string | null) ?? "").trim()
+      const hasOpenSource = /#opensource\b/i.test(rawDesc)
+      const hasOthers = /#others?\b/i.test(rawDesc)
+      const cleanDesc = rawDesc
+        .replace(/#(opensource|others?)\b/gi, "")
+        .replace(/\s{2,}/g, " ")
+        .trim()
+
       return {
         id: name.toLowerCase().replace(/[^a-z0-9]/g, "-"),
         index: String(i + 1).padStart(2, "0"),
@@ -90,13 +98,12 @@ async function getProjects(): Promise<Project[]> {
         category: topics[0]
           ? topics[0].replace(/-/g, " ")
           : language ?? "Project",
-        summary:
-          (r.description as string | null)?.trim() ||
-          "No description provided on GitHub.",
+        summary: cleanDesc || "No description provided on GitHub.",
         image: cover,
         tags: [language, ...topics].filter(Boolean).slice(0, 5) as string[],
         stack: [language, ...topics.slice(0, 2)].filter(Boolean).join(" · ") || "—",
         status: r.homepage ? "Live" : "Source",
+        section: hasOthers ? "other" : hasOpenSource ? "opensource" : r.homepage ? "other" : "opensource",
         url: (r.homepage as string) || undefined,
         github: r.html_url as string,
         featured: name === "Mockrithm",

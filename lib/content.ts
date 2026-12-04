@@ -28,6 +28,7 @@ export type Project = {
   tags: string[]
   stack: string
   status: "Live" | "Source"
+  section?: "opensource" | "other"
   url?: string
   github?: string
   featured?: boolean
