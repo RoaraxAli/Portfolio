@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { ArrowUpRight, Github, Instagram, Loader2, Mail, MessageCircle } from "lucide-react"
+import { ArrowUpRight, Github, Instagram, Linkedin, Loader2, Mail, MessageCircle } from "lucide-react"
 import { sendEmail } from "@/app/actions"
 import { profile } from "@/lib/content"
 import { Reveal } from "./reveal"
@@ -103,6 +103,7 @@ export function Contact() {
               <div className="mt-3 flex flex-wrap gap-2">
                 {[
                   { href: profile.github, label: "GitHub", icon: Github },
+                  { href: profile.linkedin, label: "LinkedIn", icon: Linkedin },
                   { href: profile.instagram, label: "Instagram", icon: Instagram },
                   { href: `mailto:${profile.email}`, label: "Mail", icon: Mail },
                 ].map(({ href, label, icon: Icon }) => (

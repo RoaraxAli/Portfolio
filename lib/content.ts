@@ -14,6 +14,7 @@ export const profile = {
   phone: "+92 337 2491329",
   whatsapp: "https://wa.me/923372491329",
   github: "https://github.com/RoaraxAli",
+  linkedin: "https://www.linkedin.com/in/roarax",
   instagram: "https://www.instagram.com/_roarax/",
   domain: "https://theali.app",
 } as const

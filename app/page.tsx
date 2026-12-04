@@ -128,7 +128,7 @@ const personSchema = {
     addressLocality: "Karachi",
     addressCountry: "PK",
   },
-  sameAs: [profile.github, profile.instagram],
+  sameAs: [profile.github, profile.linkedin, profile.instagram],
   knowsAbout: [
     "TypeScript",
     "React",
