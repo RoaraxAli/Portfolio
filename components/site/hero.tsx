@@ -170,20 +170,26 @@ export function Hero() {
                   className="h-6 w-auto object-contain transition-transform duration-200 motion-reduce:transition-none group-hover:scale-[1.03] sm:h-7"
                 />
               </a>
+              <a
+                href="https://zarnoorbyukash.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor="open"
+                className="group flex items-center"
+              >
+                <Image
+                  src="/zarnoor-wordmark.png"
+                  alt="Zarnoor by Ukash"
+                  width={400}
+                  height={120}
+                  className="h-6 w-auto object-contain transition-transform duration-200 motion-reduce:transition-none group-hover:scale-[1.03] sm:h-7"
+                />
+              </a>
               <span className="flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#71717a]">
                 <Briefcase className="h-3.5 w-3.5" strokeWidth={1.75} />
                 Fiverr · since 2025
               </span>
             </div>
-            <a
-              href="https://withmiszil.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary w-full sm:w-auto"
-            >
-              Visit withmiszil.com
-              <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
-            </a>
           </div>
         </div>
 

@@ -190,58 +190,83 @@ export function Work({ projects }: { projects: Project[] }) {
           onMouseLeave={() => setHovered(null)}
           onMouseMove={onMove}
         >
-          {rest.map((project, i) => (
-            <Reveal key={project.id} delay={i * 0.04}>
-              <a
-                href={project.url ?? project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                onMouseEnter={() => setHovered(project)}
-                data-cursor="open"
-                className="group grid grid-cols-12 items-baseline gap-3 border-b border-[#d4d4d8] py-6 transition-colors duration-150 hover:bg-white sm:gap-6 sm:py-7"
-              >
-                <span className="col-span-2 font-mono text-[11px] tracking-[0.12em] text-[#71717a] transition-colors group-hover:text-[#ff5a00] sm:col-span-1">
-                  {project.index}
+          {[
+            {
+              id: "opensource",
+              title: "Open Source Projects",
+              items: rest.filter((p) => p.status !== "Live"),
+              suffix: "repos",
+            },
+            {
+              id: "other-projects",
+              title: "Other Projects",
+              items: rest.filter((p) => p.status === "Live"),
+              suffix: "live",
+            },
+          ].map((group) => (
+            <div key={group.id} id={group.id} className="scroll-mt-20">
+              <div className="flex items-center justify-between border-b border-[#d4d4d8] py-4">
+                <h3 className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[#27272a]">
+                  {group.title}
+                </h3>
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#71717a]">
+                  {group.items.length} {group.suffix}
                 </span>
+              </div>
+              {group.items.map((project, i) => (
+                <Reveal key={project.id} delay={i * 0.04}>
+                  <a
+                    href={project.url ?? project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onMouseEnter={() => setHovered(project)}
+                    data-cursor="open"
+                    className="group grid grid-cols-12 items-baseline gap-3 border-b border-[#d4d4d8] py-6 transition-colors duration-150 hover:bg-white sm:gap-6 sm:py-7"
+                  >
+                    <span className="col-span-2 font-mono text-[11px] tracking-[0.12em] text-[#71717a] transition-colors group-hover:text-[#ff5a00] sm:col-span-1">
+                      {project.index}
+                    </span>
 
-                <div className="col-span-10 sm:col-span-4">
-                  <h3 className="text-xl font-bold tracking-[-0.03em] text-[#27272a] transition-transform duration-200 ease-out motion-reduce:transition-none group-hover:translate-x-1 sm:text-2xl">
-                    {project.title}
-                  </h3>
-                  <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#71717a]">
-                    {project.category}
-                  </p>
-                </div>
+                    <div className="col-span-10 sm:col-span-4">
+                      <h3 className="text-xl font-bold tracking-[-0.03em] text-[#27272a] transition-transform duration-200 ease-out motion-reduce:transition-none group-hover:translate-x-1 sm:text-2xl">
+                        {project.title}
+                      </h3>
+                      <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#71717a]">
+                        {project.category}
+                      </p>
+                    </div>
 
-                <p className="col-span-10 col-start-3 mt-2 max-w-md text-[13px] leading-relaxed text-[#52525b] sm:col-span-4 sm:col-start-auto sm:mt-0">
-                  {project.summary}
-                </p>
+                    <p className="col-span-10 col-start-3 mt-2 max-w-md text-[13px] leading-relaxed text-[#52525b] sm:col-span-4 sm:col-start-auto sm:mt-0">
+                      {project.summary}
+                    </p>
 
-                <div className="col-span-10 col-start-3 mt-2 flex items-center justify-between sm:col-span-3 sm:col-start-auto sm:mt-0 sm:justify-end sm:gap-5">
-                  <span className="hidden font-mono text-[10px] uppercase tracking-[0.12em] text-[#71717a] lg:inline">
-                    {project.stack}
-                  </span>
-                  <StatusTag status={project.status} />
-                  <ArrowUpRight
-                    className="h-4 w-4 text-[#969696] transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#27272a]"
-                    strokeWidth={1.75}
-                  />
-                </div>
+                    <div className="col-span-10 col-start-3 mt-2 flex items-center justify-between sm:col-span-3 sm:col-start-auto sm:mt-0 sm:justify-end sm:gap-5">
+                      <span className="hidden font-mono text-[10px] uppercase tracking-[0.12em] text-[#71717a] lg:inline">
+                        {project.stack}
+                      </span>
+                      <StatusTag status={project.status} />
+                      <ArrowUpRight
+                        className="h-4 w-4 text-[#969696] transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#27272a]"
+                        strokeWidth={1.75}
+                      />
+                    </div>
 
-                {/* mobile thumbnail */}
-                <div className="col-span-10 col-start-3 mt-4 border border-[#d4d4d8] sm:hidden">
-                  <div className="relative aspect-[16/9] w-full overflow-hidden">
-                    <Image
-                      src={project.image}
-                      alt={project.title}
-                      fill
-                      sizes="100vw"
-                      className="object-cover object-top"
-                    />
-                  </div>
-                </div>
-              </a>
-            </Reveal>
+                    {/* mobile thumbnail */}
+                    <div className="col-span-10 col-start-3 mt-4 border border-[#d4d4d8] sm:hidden">
+                      <div className="relative aspect-[16/9] w-full overflow-hidden">
+                        <Image
+                          src={project.image}
+                          alt={project.title}
+                          fill
+                          sizes="100vw"
+                          className="object-cover object-top"
+                        />
+                      </div>
+                    </div>
+                  </a>
+                </Reveal>
+              ))}
+            </div>
           ))}
         </div>
 
