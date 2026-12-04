@@ -1,0 +1,369 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Tom Modern — design tokens
+   Editorial-technical. Neutral canvas, single vermillion accent,
+   sharp corners, hard offset shadows, structural grid.
+   ============================================================ */
+@layer base {
+  :root {
+    /* shadcn primitives (light) */
+    --background: 0 0% 98%;
+    --foreground: 240 4% 16%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 4% 16%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 4% 16%;
+    --primary: 240 4% 16%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 5% 96%;
+    --secondary-foreground: 240 4% 16%;
+    --muted: 240 5% 96%;
+    --muted-foreground: 240 4% 46%;
+    --accent: 21 100% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 5% 65%;
+    --input: 240 5% 84%;
+    --ring: 21 100% 50%;
+    --radius: 0px;
+
+    /* brand */
+    --bg: #fafafa;
+    --surface: #ffffff;
+    --ink: #27272a;
+    --ink-2: #52525b;
+    --muted-ink: #71717a;
+    --line: #969696;
+    --line-soft: #d4d4d8;
+    --accent-raw: #ff5a00;
+    --band: #111517;
+    --band-ink: #d8dee9;
+
+    --font-sans: var(--font-geist-sans), "Inter", system-ui, sans-serif;
+    --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
+  }
+
+  html {
+    position: relative;
+    scroll-behavior: smooth;
+    color-scheme: light;
+    background-color: var(--bg);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    overflow-x: hidden;
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--accent-raw);
+    color: #fff;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-sans);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-raw);
+    outline-offset: 3px;
+  }
+
+  /* thin, monochrome scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg);
+    border-left: 1px solid var(--line-soft);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--line);
+    border: 3px solid var(--bg);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--ink);
+  }
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+  @media (min-width: 768px) {
+    .shell {
+      padding-inline: 40px;
+    }
+  }
+
+  .display {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 0.94;
+    text-wrap: balance;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  .mono-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted-ink);
+    line-height: 1.4;
+  }
+
+  .rule {
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .hard-sm {
+    box-shadow: 4px 4px 0 rgba(150, 150, 150, 0.1);
+  }
+  .hard {
+    box-shadow: 8px 8px 0 rgba(150, 150, 150, 0.12);
+  }
+  .hard-ink {
+    box-shadow: 8px 8px 0 rgba(17, 21, 23, 0.9);
+  }
+
+  /* 30px structural grid, per the design system */
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(150, 150, 150, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(150, 150, 150, 0.06) 1px, transparent 1px);
+    background-size: 30px 30px;
+    background-position: center top;
+  }
+
+  .link-underline {
+    position: relative;
+    text-decoration: none;
+  }
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    height: 1px;
+    width: 100%;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.28s cubic-bezier(0.2, 0, 0, 1);
+  }
+  .link-underline:hover::after,
+  .link-underline:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 24px;
+    background: var(--ink);
+    color: #fff;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 1px solid var(--ink);
+    border-radius: 0;
+    transition:
+      background-color 0.15s linear,
+      box-shadow 0.2s cubic-bezier(0.2, 0, 0, 1),
+      transform 0.2s cubic-bezier(0.2, 0, 0, 1);
+  }
+  .btn-primary:hover {
+    background: var(--accent-raw);
+    border-color: var(--accent-raw);
+    box-shadow: 4px 4px 0 rgba(17, 21, 23, 0.85);
+    transform: translate(-2px, -2px);
+  }
+  .btn-primary:active {
+    box-shadow: none;
+    transform: translate(0, 0);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 24px;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    transition:
+      background-color 0.15s linear,
+      border-color 0.15s linear;
+  }
+  .btn-ghost:hover {
+    background: var(--surface);
+    border-color: var(--ink);
+  }
+
+  .field {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 0;
+    padding: 12px 14px;
+    font-size: 14px;
+    color: var(--ink);
+    transition: border-color 0.15s linear;
+  }
+  .field::placeholder {
+    color: #a1a1aa;
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--accent-raw);
+    box-shadow: 0 0 0 1px var(--accent-raw);
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 38s linear infinite;
+    will-change: transform;
+  }
+  .marquee-track[data-paused="true"] {
+    animation-play-state: paused;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes boot-rise {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+
+.status-dot {
+  animation: blink 2.4s steps(1, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  /* The intro curtain is skipped entirely, even before hydration. */
+  .boot-loader {
+    display: none !important;
+  }
+  .marquee-track,
+  .status-dot {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print: never hide content behind scroll reveals */
+@media print {
+  [data-reveal],
+  [data-reveal-line] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .marquee-track,
+  .status-dot {
+    animation: none !important;
+  }
+  header,
+  #scroll-progress {
+    display: none !important;
+  }
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
