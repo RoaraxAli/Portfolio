@@ -7,6 +7,7 @@ type Mode = "idle" | "link" | "open"
 
 export function Cursor() {
   const [enabled, setEnabled] = useState(false)
+  const [visible, setVisible] = useState(false)
   const [mode, setMode] = useState<Mode>("idle")
 
   const x = useMotionValue(-100)
@@ -22,6 +23,7 @@ export function Cursor() {
     setEnabled(true)
 
     const onMove = (event: MouseEvent) => {
+      setVisible(true)
       x.set(event.clientX)
       y.set(event.clientY)
       const el = event.target as HTMLElement | null
@@ -30,11 +32,17 @@ export function Cursor() {
       else setMode(hit.dataset.cursor === "open" ? "open" : "link")
     }
 
+    const onLeave = () => setVisible(false)
+
     window.addEventListener("mousemove", onMove, { passive: true })
-    return () => window.removeEventListener("mousemove", onMove)
+    document.addEventListener("mouseleave", onLeave)
+    return () => {
+      window.removeEventListener("mousemove", onMove)
+      document.removeEventListener("mouseleave", onLeave)
+    }
   }, [x, y])
 
-  if (!enabled) return null
+  if (!enabled || !visible) return null
 
   const scale = mode === "open" ? 4 : mode === "link" ? 1.8 : 1
 

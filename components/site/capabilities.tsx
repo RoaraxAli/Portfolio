@@ -26,7 +26,7 @@ export function Capabilities() {
         <div className="mt-12 border-t border-[#969696]">
           {capabilities.map((capability, i) => (
             <Reveal key={capability.index} delay={i * 0.04}>
-              <article className="group grid grid-cols-12 gap-3 border-b border-[#d4d4d8] py-7 transition-colors duration-150 hover:bg-white sm:gap-6 sm:py-9">
+              <article className="group grid grid-cols-12 gap-3 border-b border-[#d4d4d8] border-l-2 border-l-transparent py-7 pl-2 pr-2 transition-all duration-150 hover:border-l-[#ff5a00] hover:bg-white sm:gap-6 sm:py-9 sm:pl-3">
                 <div className="col-span-2 sm:col-span-1">
                   <span className="font-mono text-[11px] tracking-[0.14em] text-[#71717a] transition-colors group-hover:text-[#ff5a00]">
                     {capability.index}
@@ -43,9 +43,13 @@ export function Capabilities() {
                   {capability.body}
                 </p>
 
-                <p className="col-span-10 col-start-3 mt-3 font-mono text-[10px] uppercase leading-relaxed tracking-[0.12em] text-[#71717a] sm:col-span-3 sm:col-start-auto sm:mt-0 sm:text-right">
-                  {capability.tags.join("  ·  ")}
-                </p>
+                <div className="col-span-10 col-start-3 mt-3 flex flex-wrap gap-1.5 sm:col-span-3 sm:col-start-auto sm:mt-0 sm:justify-end">
+                  {capability.tags.map((tag) => (
+                    <span key={tag} className="tag-chip">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
               </article>
             </Reveal>
           ))}

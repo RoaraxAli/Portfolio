@@ -25,7 +25,7 @@ export function Hero() {
   const fade = useTransform(scrollY, [0, 620], [1, reduce ? 1 : 0.45])
 
   return (
-    <section id="top" className="relative border-b border-[#d4d4d8]">
+    <section id="top" className="relative overflow-x-clip border-b border-[#d4d4d8]">
       <div className="grid-bg pointer-events-none absolute inset-0" aria-hidden="true" />
       <div
         className="pointer-events-none absolute inset-y-0 left-1/2 hidden w-px bg-[#d4d4d8]/60 lg:block"
@@ -107,10 +107,16 @@ export function Hero() {
                   >
                     <dt className="mono-label">{row.label}</dt>
                     <dd
-                      className={`text-right text-[13px] font-medium tracking-[-0.01em] ${
+                      className={`flex items-center justify-end gap-2 text-right text-[13px] font-medium tracking-[-0.01em] ${
                         row.accent ? "text-[#ff5a00]" : "text-[#27272a]"
                       }`}
                     >
+                      {row.accent && (
+                        <span
+                          aria-hidden="true"
+                          className="status-dot inline-block h-1.5 w-1.5 rounded-full bg-[#ff5a00]"
+                        />
+                      )}
                       {row.value}
                     </dd>
                   </motion.div>
@@ -124,8 +130,7 @@ export function Hero() {
               </dl>
 
               <p className="mt-6 font-mono text-[11px] leading-relaxed text-[#71717a]">
-                Six shipped builds across commerce, market data and editorial
-                storefronts — see{" "}
+                Open-source tools and live client platforms — see{" "}
                 <a href="#work" className="link-underline text-[#27272a]">
                   selected work
                 </a>
@@ -138,14 +143,14 @@ export function Hero() {
         {/* clients band */}
         <div className="border-t border-[#d4d4d8] py-8 sm:py-10">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-wrap items-center gap-6 sm:gap-10">
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-5 sm:gap-x-10">
               <span className="mono-label">Shipped for</span>
               <a
                 href="https://withmiszil.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cursor="open"
-                className="group flex items-center"
+                className="group flex items-center opacity-80 transition-opacity duration-200 hover:opacity-100"
               >
                 <Image
                   src="/withmiszil-logo.png"
@@ -160,7 +165,7 @@ export function Hero() {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cursor="open"
-                className="group flex items-center"
+                className="group flex items-center opacity-80 transition-opacity duration-200 hover:opacity-100"
               >
                 <Image
                   src="/mockrithm-logo.svg"
@@ -175,7 +180,7 @@ export function Hero() {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cursor="open"
-                className="group flex items-center"
+                className="group flex items-center opacity-80 transition-opacity duration-200 hover:opacity-100"
               >
                 <Image
                   src="/zarnoor-wordmark.png"
@@ -185,11 +190,18 @@ export function Hero() {
                   className="h-6 w-auto object-contain transition-transform duration-200 motion-reduce:transition-none group-hover:scale-[1.03] sm:h-7"
                 />
               </a>
-              <span className="flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#71717a]">
-                <Briefcase className="h-3.5 w-3.5" strokeWidth={1.75} />
+              <span className="flex items-center gap-2 border-l border-[#d4d4d8] pl-6 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#71717a]">
+                <Briefcase className="h-3.5 w-3.5 text-[#52525b]" strokeWidth={1.75} />
                 Fiverr · since 2025
               </span>
             </div>
+            <a
+              href="#contact"
+              className="link-underline inline-flex items-center gap-1.5 self-start font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#27272a] sm:self-auto"
+            >
+              Discuss a build
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#ff5a00]" strokeWidth={2} />
+            </a>
           </div>
         </div>
 

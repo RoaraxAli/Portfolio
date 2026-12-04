@@ -37,8 +37,13 @@ export function Nav() {
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : ""
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false)
+    }
+    if (open) window.addEventListener("keydown", onKeyDown)
     return () => {
       document.body.style.overflow = ""
+      window.removeEventListener("keydown", onKeyDown)
     }
   }, [open])
 
@@ -50,11 +55,12 @@ export function Nav() {
         }`}
       >
         <div className="shell flex h-16 items-center justify-between gap-6">
-          <a href="#top" className="group flex items-baseline gap-3">
+          <a href="#top" className="group flex items-center gap-3">
             <span className="font-mono text-[13px] font-bold tracking-[-0.02em] text-[#27272a]">
               MA<span className="text-[#ff5a00]">.</span>
             </span>
-            <span className="hidden font-mono text-[10px] uppercase tracking-[0.16em] text-[#71717a] sm:inline">
+            <span className="hidden items-center gap-2 border-l border-[#d4d4d8] pl-3 font-mono text-[10px] uppercase tracking-[0.16em] text-[#71717a] sm:inline-flex">
+              <span className="status-dot inline-block h-1.5 w-1.5 rounded-full bg-[#ff5a00]" />
               Full-stack engineer
             </span>
           </a>

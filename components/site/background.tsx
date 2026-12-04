@@ -91,7 +91,13 @@ export function Background() {
                         <h4 className="text-base font-bold tracking-[-0.02em] text-[#27272a]">
                           {item.degree}
                         </h4>
-                        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#71717a]">
+                        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#71717a]">
+                          {item.status === "In progress" && (
+                            <span
+                              aria-hidden="true"
+                              className="status-dot inline-block h-1.5 w-1.5 rounded-full bg-[#ff5a00]"
+                            />
+                          )}
                           {item.status}
                         </span>
                       </div>

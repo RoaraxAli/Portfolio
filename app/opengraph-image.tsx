@@ -17,28 +17,54 @@ export default async function Image() {
           background: "#fafafa",
           color: "#27272a",
           padding: "56px 64px",
-          border: "1px solid #969696",
+          border: "12px solid #111517",
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <div style={{ display: "flex", fontSize: 22, letterSpacing: "0.18em", color: "#52525b" }}>
-            PORTFOLIO — 2026
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            borderBottom: "1px solid #d4d4d8",
+            paddingBottom: 22,
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                background: "#111517",
+                color: "#fafafa",
+                padding: "8px 14px",
+                fontSize: 22,
+                fontWeight: 700,
+                letterSpacing: "-0.04em",
+              }}
+            >
+              <span>MA</span>
+              <span style={{ color: "#ff5a00" }}>.</span>
+            </div>
+            <div style={{ display: "flex", fontSize: 18, letterSpacing: "0.18em", color: "#52525b" }}>
+              PORTFOLIO — 2026
+            </div>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
             <div style={{ width: 10, height: 10, background: "#ff5a00" }} />
-            <div style={{ display: "flex", fontSize: 20, letterSpacing: "0.16em", color: "#52525b" }}>
-              OPEN TO WORK
+            <div style={{ display: "flex", fontSize: 18, letterSpacing: "0.16em", color: "#27272a" }}>
+              AVAILABLE FOR PROJECTS
             </div>
           </div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ display: "flex", fontSize: 132, fontWeight: 700, letterSpacing: "-0.05em", lineHeight: 1 }}>
+          <div style={{ display: "flex", fontSize: 122, fontWeight: 700, letterSpacing: "-0.05em", lineHeight: 0.96 }}>
             Muhammad Ali
             <span style={{ color: "#ff5a00" }}>.</span>
           </div>
-          <div style={{ display: "flex", marginTop: 24, fontSize: 30, color: "#52525b" }}>
+          <div style={{ display: "flex", marginTop: 24, fontSize: 28, color: "#52525b" }}>
             Full-stack engineer — product interfaces and the APIs behind them.
           </div>
         </div>
@@ -47,15 +73,15 @@ export default async function Image() {
           style={{
             display: "flex",
             justifyContent: "space-between",
-            borderTop: "1px solid #d4d4d8",
-            paddingTop: 24,
-            fontSize: 20,
+            borderTop: "1px solid #969696",
+            paddingTop: 22,
+            fontSize: 18,
             letterSpacing: "0.14em",
             color: "#71717a",
           }}
         >
           <span>KARACHI, PAKISTAN</span>
-          <span>THEALI.APP</span>
+          <span style={{ color: "#27272a" }}>THEALI.APP</span>
           <span>TYPESCRIPT · NEXT.JS · NODE</span>
         </div>
       </div>

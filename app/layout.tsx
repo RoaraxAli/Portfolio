@@ -46,7 +46,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Muhammad Ali Jamal — Full-Stack Engineer",
-    description: "Product interfaces and the APIs behind them.",
+    description: "Product interfaces and the APIs behind them. TypeScript, React, Next.js, Node & PostgreSQL.",
+    creator: "@_roarax",
   },
   robots: {
     index: true,
@@ -60,11 +61,13 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: "/image.png",
-    shortcut: "/image.png",
-    apple: "/image.png",
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon", sizes: "32x32", type: "image/png" },
+    ],
+    shortcut: "/icon.svg",
+    apple: "/apple-icon",
   },
-  manifest: "/site.webmanifest",
   category: "technology",
   formatDetection: { email: false, address: false, telephone: false },
 }
@@ -72,7 +75,10 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#fafafa",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
+    { media: "(prefers-color-scheme: dark)", color: "#111517" },
+  ],
   colorScheme: "light",
 }
 

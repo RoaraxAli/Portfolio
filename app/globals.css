@@ -52,6 +52,7 @@
     scroll-behavior: smooth;
     color-scheme: light;
     background-color: var(--bg);
+    overflow-x: clip;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -60,7 +61,7 @@
     color: var(--ink);
     font-family: var(--font-sans);
     font-weight: 400;
-    overflow-x: hidden;
+    overflow-x: clip;
     font-synthesis-weight: none;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
@@ -276,6 +277,26 @@
   }
   .marquee:hover .marquee-track {
     animation-play-state: paused;
+  }
+  .marquee-slow .marquee-track {
+    animation-duration: 52s;
+  }
+  .marquee-no-pause:hover .marquee-track {
+    animation-play-state: running;
+  }
+  .tag-chip {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--line-soft);
+    background: var(--bg);
+    padding: 3px 8px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    line-height: 1.3;
   }
 }
 

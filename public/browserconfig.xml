@@ -2,7 +2,7 @@
 <browserconfig>
     <msapplication>
         <tile>
-            <square150x150logo src="/image.png"/>
+            <square150x150logo src="/apple-icon"/>
             <TileColor>#fafafa</TileColor>
         </tile>
     </msapplication>

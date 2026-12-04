@@ -7,6 +7,7 @@ type ContactFormData = {
   email: string;
   subject: string;
   message: string;
+  company?: string;
 };
 
 const escapeHtml = (value: string) =>
@@ -18,6 +19,10 @@ const escapeHtml = (value: string) =>
     .replace(/'/g, "&#39;");
 
 export async function sendEmail(data: ContactFormData) {
+  if (data.company?.trim()) {
+    return { success: true };
+  }
+
   const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, CONTACT_TO } = process.env;
 
   if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS || !CONTACT_TO) {

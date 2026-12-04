@@ -8,7 +8,7 @@ export const profile = {
   location: "Karachi, Pakistan",
   timezone: "Asia/Karachi",
   coordinates: "24.8607° N, 67.0011° E",
-  availability: "Open to work — Q1 2026",
+  availability: "Available for projects",
   email: "roaraxyt@gmail.com",
   emailAlt: "ali@theali.app",
   phone: "+92 337 2491329",

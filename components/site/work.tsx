@@ -94,7 +94,17 @@ function Featured({ project }: { project: Project }) {
               {project.summary}
             </p>
 
-            <dl className="mt-7 border-t border-[#d4d4d8]">
+            {project.tags.length > 0 && (
+              <div className="mt-5 flex flex-wrap gap-1.5">
+                {project.tags.map((tag) => (
+                  <span key={tag} className="tag-chip">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            <dl className="mt-6 border-t border-[#d4d4d8]">
               <div className="flex items-baseline justify-between gap-6 border-b border-[#d4d4d8] py-3">
                 <dt className="mono-label">Scope</dt>
                 <dd className="text-right text-[12px] text-[#27272a]">
@@ -116,14 +126,25 @@ function Featured({ project }: { project: Project }) {
 
           <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-[#d4d4d8] pt-5">
             <a
-              href={project.url}
+              href={project.url ?? project.github}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-primary"
             >
-              Visit {project.title}
+              {project.url ? `Visit ${project.title}` : `View ${project.title}`}
               <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
             </a>
+            {project.url && project.github && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-ghost"
+              >
+                <Github className="h-4 w-4" strokeWidth={1.75} />
+                Source
+              </a>
+            )}
           </div>
         </div>
       </article>
@@ -137,15 +158,22 @@ export function Work({ projects }: { projects: Project[] }) {
   const canHover = useRef(false)
 
   const onMove = useCallback((e: React.MouseEvent) => {
-    if (!previewRef.current) return
+    if (!previewRef.current || !canHover.current) return
     const { innerWidth, innerHeight } = window
-    const x = Math.min(e.clientX + 24, innerWidth - 344)
-    const y = Math.min(e.clientY - 110, innerHeight - 260)
+    const x = Math.max(16, Math.min(e.clientX + 24, innerWidth - 344))
+    const y = Math.max(16, Math.min(e.clientY - 110, innerHeight - 260))
     previewRef.current.style.transform = `translate3d(${x}px, ${y}px, 0)`
   }, [])
 
   const featured = projects.find((p) => p.featured) ?? projects[0]
   const rest = projects.filter((p) => p.id !== featured.id)
+  const openSourceProjects = rest
+    .filter((p) => (p.section ? p.section === "opensource" : p.status !== "Live"))
+    .slice(0, 4)
+  const otherProjects = rest
+    .filter((p) => (p.section ? p.section === "other" : p.status === "Live"))
+    .slice(0, 4)
+  const displayedCount = 1 + openSourceProjects.length + otherProjects.length
 
   return (
     <section id="work" className="relative scroll-mt-16">
@@ -154,7 +182,7 @@ export function Work({ projects }: { projects: Project[] }) {
           aria-hidden="true"
           className="pointer-events-none absolute right-4 top-8 select-none font-mono text-[clamp(6rem,14vw,11rem)] font-bold leading-none tracking-[-0.05em] text-[#27272a]/[0.04]"
         >
-          {projects.length}
+          {displayedCount}
         </span>
         <div className="grid gap-6 border-b border-[#d4d4d8] pb-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
@@ -165,7 +193,7 @@ export function Work({ projects }: { projects: Project[] }) {
             </p>
             <WordReveal
               as="h2"
-              text={`${projects.length} builds, one standard.`}
+              text={`${displayedCount} builds, one standard.`}
               className="display mt-4 max-w-[12ch] text-[clamp(2.2rem,4.6vw,3.8rem)] text-[#27272a]"
             />
           </div>
@@ -183,7 +211,7 @@ export function Work({ projects }: { projects: Project[] }) {
         <Featured project={featured} />
 
         <div
-          className="mt-16 border-t border-[#969696]"
+          className="mt-16"
           onMouseEnter={() => {
             canHover.current = window.matchMedia("(pointer: fine)").matches
           }}
@@ -193,94 +221,102 @@ export function Work({ projects }: { projects: Project[] }) {
           {[
             {
               id: "opensource",
+              code: "01.A",
               title: "Open Source Projects",
-              items: rest
-                .filter((p) =>
-                  p.section ? p.section === "opensource" : p.status !== "Live",
-                )
-                .slice(0, 4),
+              items: openSourceProjects,
               suffix: "repos",
             },
             {
               id: "other-projects",
+              code: "01.B",
               title: "Other Projects",
-              items: rest
-                .filter((p) =>
-                  p.section ? p.section === "other" : p.status === "Live",
-                )
-                .slice(0, 4),
+              items: otherProjects,
               suffix: "live",
             },
-          ].map((group) => (
-            <div key={group.id} id={group.id} className="scroll-mt-20">
-              <div className="flex items-center justify-between border-b border-[#d4d4d8] py-4">
-                <h3 className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[#27272a]">
+          ].map((group, groupIdx) => (
+            <div
+              key={group.id}
+              id={group.id}
+              className={`scroll-mt-20 border-t border-[#969696] ${groupIdx > 0 ? "mt-12" : ""}`}
+            >
+              <div className="flex items-center justify-between border-b border-[#d4d4d8] bg-[#fafafa] py-4">
+                <h3 className="flex items-center gap-3 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#27272a]">
+                  <span className="text-[#ff5a00]">{group.code}</span>
+                  <span className="h-px w-4 bg-[#969696]" aria-hidden="true" />
                   {group.title}
                 </h3>
                 <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#71717a]">
                   {group.items.length} {group.suffix}
                 </span>
               </div>
-              {group.items.map((project, i) => (
-                <Reveal key={project.id} delay={i * 0.04}>
-                  <a
-                    href={project.url ?? project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onMouseEnter={() => setHovered(project)}
-                    data-cursor="open"
-                    className="group grid grid-cols-12 items-baseline gap-3 border-b border-[#d4d4d8] py-6 transition-colors duration-150 hover:bg-white sm:gap-6 sm:py-7"
-                  >
-                    <span className="col-span-2 font-mono text-[11px] tracking-[0.12em] text-[#71717a] transition-colors group-hover:text-[#ff5a00] sm:col-span-1">
-                      {project.index}
-                    </span>
-
-                    <div className="col-span-10 sm:col-span-4">
-                      <h3 className="text-xl font-bold tracking-[-0.03em] text-[#27272a] transition-transform duration-200 ease-out motion-reduce:transition-none group-hover:translate-x-1 sm:text-2xl">
-                        {project.title}
-                      </h3>
-                      <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#71717a]">
-                        {project.category}
-                      </p>
-                    </div>
-
-                    <p className="col-span-10 col-start-3 mt-2 max-w-md text-[13px] leading-relaxed text-[#52525b] sm:col-span-4 sm:col-start-auto sm:mt-0">
-                      {project.summary}
-                    </p>
-
-                    <div className="col-span-10 col-start-3 mt-2 flex items-center justify-between sm:col-span-3 sm:col-start-auto sm:mt-0 sm:justify-end sm:gap-5">
-                      <span className="hidden font-mono text-[10px] uppercase tracking-[0.12em] text-[#71717a] lg:inline">
-                        {project.stack}
+              {group.items.length === 0 ? (
+                <p className="border-b border-[#d4d4d8] py-6 font-mono text-[11px] uppercase tracking-[0.14em] text-[#71717a]">
+                  No repositories tagged in this group yet.
+                </p>
+              ) : (
+                group.items.map((project, i) => (
+                  <Reveal key={project.id} delay={i * 0.04}>
+                    <a
+                      href={project.url ?? project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onMouseEnter={() => {
+                        if (canHover.current) setHovered(project)
+                      }}
+                      data-cursor="open"
+                      className="group grid grid-cols-12 items-baseline gap-3 border-b border-[#d4d4d8] border-l-2 border-l-transparent py-6 pl-2 pr-2 transition-all duration-150 hover:border-l-[#ff5a00] hover:bg-white sm:gap-6 sm:py-7 sm:pl-3"
+                    >
+                      <span className="col-span-2 font-mono text-[11px] tabular-nums tracking-[0.12em] text-[#71717a] transition-colors group-hover:text-[#ff5a00] sm:col-span-1">
+                        {String(i + 1).padStart(2, "0")}
                       </span>
-                      <StatusTag status={project.status} />
-                      <ArrowUpRight
-                        className="h-4 w-4 text-[#969696] transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#27272a]"
-                        strokeWidth={1.75}
-                      />
-                    </div>
 
-                    {/* mobile thumbnail */}
-                    <div className="col-span-10 col-start-3 mt-4 border border-[#d4d4d8] sm:hidden">
-                      <div className="relative aspect-[16/9] w-full overflow-hidden">
-                        <Image
-                          src={project.image}
-                          alt={project.title}
-                          fill
-                          sizes="100vw"
-                          className="object-cover object-top"
+                      <div className="col-span-10 sm:col-span-4">
+                        <h4 className="text-xl font-bold tracking-[-0.03em] text-[#27272a] transition-transform duration-200 ease-out motion-reduce:transition-none group-hover:translate-x-1 sm:text-2xl">
+                          {project.title}
+                        </h4>
+                        <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#71717a]">
+                          {project.category}
+                        </p>
+                      </div>
+
+                      <p className="col-span-10 col-start-3 mt-2 max-w-md text-[13px] leading-relaxed text-[#52525b] sm:col-span-4 sm:col-start-auto sm:mt-0">
+                        {project.summary}
+                      </p>
+
+                      <div className="col-span-10 col-start-3 mt-2 flex items-center justify-between sm:col-span-3 sm:col-start-auto sm:mt-0 sm:justify-end sm:gap-5">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#71717a]">
+                          {project.stack}
+                        </span>
+                        <StatusTag status={project.status} />
+                        <ArrowUpRight
+                          className="h-4 w-4 text-[#969696] transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#27272a]"
+                          strokeWidth={1.75}
                         />
                       </div>
-                    </div>
-                  </a>
-                </Reveal>
-              ))}
+
+                      {/* mobile thumbnail */}
+                      <div className="col-span-10 col-start-3 mt-4 border border-[#d4d4d8] sm:hidden">
+                        <div className="relative aspect-[16/9] w-full overflow-hidden">
+                          <Image
+                            src={project.image}
+                            alt={project.title}
+                            fill
+                            sizes="100vw"
+                            className="object-cover object-top"
+                          />
+                        </div>
+                      </div>
+                    </a>
+                  </Reveal>
+                ))
+              )}
             </div>
           ))}
         </div>
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#71717a]">
-            Older experiments live on GitHub
+            {projects.length} public repositories — older experiments live on GitHub
           </p>
           <a
             href="https://github.com/RoaraxAli"

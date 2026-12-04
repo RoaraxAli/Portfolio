@@ -1,7 +1,17 @@
 "use client"
 
 import { useState } from "react"
-import { ArrowUpRight, Github, Instagram, Linkedin, Loader2, Mail, MessageCircle } from "lucide-react"
+import {
+  ArrowUpRight,
+  Check,
+  Copy,
+  Github,
+  Instagram,
+  Linkedin,
+  Loader2,
+  Mail,
+  MessageCircle,
+} from "lucide-react"
 import { sendEmail } from "@/app/actions"
 import { profile } from "@/lib/content"
 import { Reveal } from "./reveal"
@@ -9,11 +19,22 @@ import { WordReveal } from "./word-reveal"
 
 type Status = "idle" | "sending" | "success" | "error"
 
-const initial = { name: "", email: "", subject: "", message: "" }
+const initial = { name: "", email: "", subject: "", message: "", company: "" }
 
 export function Contact() {
   const [form, setForm] = useState(initial)
   const [status, setStatus] = useState<Status>("idle")
+  const [copied, setCopied] = useState<"email" | "phone" | null>(null)
+
+  const copyText = async (value: string, key: "email" | "phone") => {
+    try {
+      await navigator.clipboard.writeText(value)
+      setCopied(key)
+      window.setTimeout(() => setCopied((cur) => (cur === key ? null : cur)), 1800)
+    } catch {
+      // ignore clipboard restrictions
+    }
+  }
 
   const update =
     (key: keyof typeof initial) =>
@@ -64,39 +85,70 @@ export function Contact() {
 
         <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-5">
-            <a
-              href={`mailto:${profile.email}`}
-              className="group flex items-start justify-between gap-4 border-b border-[#969696] pb-5"
-            >
-              <span>
+            <div className="flex items-start justify-between gap-4 border-b border-[#969696] pb-5">
+              <a href={`mailto:${profile.email}`} className="group min-w-0 flex-1">
                 <span className="mono-label">Email</span>
-                <span className="mt-2 block break-all text-lg font-bold tracking-[-0.02em] text-[#27272a] sm:text-xl">
+                <span className="mt-2 block break-all text-lg font-bold tracking-[-0.02em] text-[#27272a] transition-colors group-hover:text-[#ff5a00] sm:text-xl">
                   {profile.email}
                 </span>
-              </span>
-              <ArrowUpRight
-                className="mt-1 h-5 w-5 shrink-0 text-[#969696] transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#ff5a00]"
-                strokeWidth={1.75}
-              />
-            </a>
+              </a>
+              <div className="mt-1 flex shrink-0 items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => copyText(profile.email, "email")}
+                  aria-label="Copy email address"
+                  className="inline-flex h-8 items-center gap-1.5 border border-[#d4d4d8] bg-white px-2.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#52525b] transition-colors hover:border-[#27272a] hover:text-[#27272a]"
+                >
+                  {copied === "email" ? (
+                    <>
+                      <Check className="h-3 w-3 text-[#ff5a00]" strokeWidth={2} />
+                      Copied
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3 w-3" strokeWidth={1.75} />
+                      Copy
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
 
-            <a
-              href={profile.whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-start justify-between gap-4 border-b border-[#d4d4d8] py-5"
-            >
-              <span>
+            <div className="flex items-start justify-between gap-4 border-b border-[#d4d4d8] py-5">
+              <a
+                href={profile.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group min-w-0 flex-1"
+              >
                 <span className="mono-label">WhatsApp</span>
-                <span className="mt-2 block text-lg font-bold tracking-[-0.02em] text-[#27272a] sm:text-xl">
+                <span className="mt-2 flex items-center gap-2 text-lg font-bold tracking-[-0.02em] text-[#27272a] transition-colors group-hover:text-[#ff5a00] sm:text-xl">
                   {profile.phone}
+                  <MessageCircle
+                    className="h-4 w-4 text-[#969696] transition-colors group-hover:text-[#ff5a00]"
+                    strokeWidth={1.75}
+                  />
                 </span>
-              </span>
-              <MessageCircle
-                className="mt-1 h-5 w-5 shrink-0 text-[#969696] transition-colors group-hover:text-[#27272a]"
-                strokeWidth={1.75}
-              />
-            </a>
+              </a>
+              <button
+                type="button"
+                onClick={() => copyText(profile.phone, "phone")}
+                aria-label="Copy phone number"
+                className="mt-1 inline-flex h-8 shrink-0 items-center gap-1.5 border border-[#d4d4d8] bg-white px-2.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#52525b] transition-colors hover:border-[#27272a] hover:text-[#27272a]"
+              >
+                {copied === "phone" ? (
+                  <>
+                    <Check className="h-3 w-3 text-[#ff5a00]" strokeWidth={2} />
+                    Copied
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3 w-3" strokeWidth={1.75} />
+                    Copy
+                  </>
+                )}
+              </button>
+            </div>
 
             <div className="border-b border-[#d4d4d8] py-5">
               <span className="mono-label">Elsewhere</span>
@@ -190,9 +242,14 @@ export function Contact() {
               </div>
 
               <div className="mt-4">
-                <label htmlFor="message" className="mono-label mb-2 block">
-                  Details
-                </label>
+                <div className="mb-2 flex items-baseline justify-between">
+                  <label htmlFor="message" className="mono-label">
+                    Details
+                  </label>
+                  <span className="font-mono text-[10px] tabular-nums tracking-[0.1em] text-[#71717a]">
+                    {form.message.length}/5000
+                  </span>
+                </div>
                 <textarea
                   id="message"
                   name="message"
@@ -205,6 +262,17 @@ export function Contact() {
                   placeholder="Scope, timeline, and what good looks like."
                 />
               </div>
+
+              <input
+                type="text"
+                name="company"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                value={form.company}
+                onChange={update("company")}
+                className="sr-only"
+              />
 
               <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
                 <button

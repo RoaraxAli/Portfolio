@@ -17,13 +17,27 @@ export function BootProvider({ children }: { children: React.ReactNode }) {
   const [show, setShow] = useState(true)
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    let seen = false
+    try {
+      seen = sessionStorage.getItem("ma_booted") === "1"
+    } catch {
+      seen = false
+    }
+    if (reduced || seen) {
       setShow(false)
       setReady(true)
     }
   }, [])
 
-  const startExit = useCallback(() => setReady(true), [])
+  const startExit = useCallback(() => {
+    try {
+      sessionStorage.setItem("ma_booted", "1")
+    } catch {
+      // ignore storage restrictions
+    }
+    setReady(true)
+  }, [])
   const finishExit = useCallback(() => setShow(false), [])
 
   return (

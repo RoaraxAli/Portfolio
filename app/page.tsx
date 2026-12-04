@@ -98,7 +98,9 @@ async function getProjects(): Promise<Project[]> {
         category: topics[0]
           ? topics[0].replace(/-/g, " ")
           : language ?? "Project",
-        summary: cleanDesc || "No description provided on GitHub.",
+        summary:
+          cleanDesc ||
+          `${language ? `${language} repository` : "Public repository"} — view source and details on GitHub.`,
         image: cover,
         tags: [language, ...topics].filter(Boolean).slice(0, 5) as string[],
         stack: [language, ...topics.slice(0, 2)].filter(Boolean).join(" · ") || "—",
@@ -115,31 +117,59 @@ async function getProjects(): Promise<Project[]> {
   }
 }
 
-const personSchema = {
+const jsonLd = (projects: Project[]) => ({
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: profile.legalName,
-  alternateName: profile.displayName,
-  url: profile.domain,
-  email: `mailto:${profile.email}`,
-  jobTitle: "Full-Stack Engineer",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Karachi",
-    addressCountry: "PK",
-  },
-  sameAs: [profile.github, profile.linkedin, profile.instagram],
-  knowsAbout: [
-    "TypeScript",
-    "React",
-    "Next.js",
-    "Node.js",
-    "PostgreSQL",
-    "MongoDB",
-    "Docker",
-    "Oracle Cloud Infrastructure",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${profile.domain}/#person`,
+      name: profile.legalName,
+      alternateName: profile.displayName,
+      url: profile.domain,
+      email: `mailto:${profile.email}`,
+      telephone: profile.phone,
+      jobTitle: "Full-Stack Engineer",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Karachi",
+        addressCountry: "PK",
+      },
+      alumniOf: [
+        { "@type": "CollegeOrUniversity", name: "Sindh Madressatul Islam University" },
+        { "@type": "EducationalOrganization", name: "Aptech Computer Education" },
+      ],
+      sameAs: [profile.github, profile.linkedin, profile.instagram],
+      knowsAbout: [
+        "TypeScript",
+        "React",
+        "Next.js",
+        "Node.js",
+        "PostgreSQL",
+        "MongoDB",
+        "Docker",
+        "Oracle Cloud Infrastructure",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${profile.domain}/#website`,
+      url: profile.domain,
+      name: `${profile.legalName} — Full-Stack Engineer`,
+      publisher: { "@id": `${profile.domain}/#person` },
+    },
+    {
+      "@type": "ItemList",
+      name: "Selected Projects",
+      itemListElement: projects.slice(0, 9).map((project, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        url: project.url ?? project.github,
+        name: project.title,
+        description: project.summary,
+      })),
+    },
   ],
-}
+})
 
 export const dynamic = "force-dynamic"
 
@@ -171,7 +201,7 @@ export default async function Page() {
       <script
         type="application/ld+json"
         // eslint-disable-next-line react/no-danger
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(projects)) }}
       />
 
       {/* Static, crawlable project index for search engines and no-JS readers */}

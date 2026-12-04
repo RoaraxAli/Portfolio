@@ -3,10 +3,10 @@
 import { useEffect, useRef, useState } from "react"
 import { motion } from "framer-motion"
 
-const COUNT_MS = 900
-const HOLD_MS = 160
-const EXIT_S = 0.7
-const TRAIL_DELAY = 0.07
+const COUNT_MS = 620
+const HOLD_MS = 90
+const EXIT_S = 0.55
+const TRAIL_DELAY = 0.06
 
 const REST = { y: "0%" }
 const EXIT = { y: "-100%" }

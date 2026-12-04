@@ -52,7 +52,7 @@ export function Approach() {
 
       {/* oversized kinetic band — decorative, pausable by reduced-motion */}
       <div className="overflow-hidden border-t border-white/10 py-7" aria-hidden="true">
-        <div className="marquee">
+        <div className="marquee marquee-slow marquee-no-pause">
           <div className="marquee-track">
             {Array.from({ length: 6 }).map((_, i) => (
               <span
