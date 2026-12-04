@@ -319,7 +319,6 @@
   .boot-loader {
     display: none !important;
   }
-  .marquee-track,
   .status-dot {
     animation: none !important;
   }
@@ -330,6 +329,13 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+  .marquee-track {
+    animation: marquee 38s linear infinite !important;
+  }
+  .marquee-track[data-paused="true"],
+  .marquee:hover .marquee-track {
+    animation-play-state: paused !important;
   }
 }
 
